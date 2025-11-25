@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accompagnement Stratégique RH & Social - Conflits & Transitions</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            background-color: #f5f1e8;
+        }
+        
+        .hero {
+            background: linear-gradient(135deg, #4a5568 0%, #2d3748 100%);
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 3em;
+            margin-bottom: 20px;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .hero .subtitle {
+            font-size: 1.5em;
+            margin-bottom: 15px;
+            font-weight: 300;
+            line-height: 1.4;
+        }
+        
+        .hero .experience {
+            font-size: 2em;
+            font-weight: 700;
+            margin: 30px 0;
+            padding: 20px;
+            background: rgba(255,255,255,0.15);
+            border-radius: 10px;
+            display: inline-block;
+        }
+        
+        .cta-primary {
+            display: inline-block;
+            background: #718096;
+            color: white;
+            padding: 18px 45px;
+            font-size: 1.3em;
+            text-decoration: none;
+            border-radius: 50px;
+            margin-top: 30px;
+            font-weight: 600;
+            box-shadow: 0 8px 20px rgba(113, 128, 150, 0.4);
+            transition: all 0.3s ease;
+        }
+        
+        .cta-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(113, 128, 150, 0.6);
+            background: #4a5568;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+        
+        .section {
+            margin-bottom: 60px;
+        }
+        
+        .section h2 {
+            font-size: 2.5em;
+            color: #2d3748;
+            margin-bottom: 30px;
+            text-align: center;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        .section h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: #718096;
+        }
+        
+        .expertise-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .expertise-card {
+            background: #faf8f3;
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            border-top: 5px solid #b45309;
+        }
+        
+        .expertise-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+        
+        .expertise-card h3 {
+            color: #2d3748;
+            font-size: 1.6em;
+            margin-bottom: 15px;
+        }
+        
+        .expertise-card p {
+            color: #555;
+            font-size: 1.05em;
+            line-height: 1.8;
+        }
+        
+        .unique-value {
+            background: linear-gradient(135deg, #b45309 0%, #92400e 100%);
+            padding: 60px 20px;
+            margin: 60px 0;
+            color: white;
+        }
+        
+        .unique-value h2 {
+            color: white;
+        }
+        
+        .unique-value h2::after {
+            background: white;
+        }
+        
+        .value-box {
+            background: rgba(255,255,255,0.15);
+            padding: 40px;
+            border-radius: 15px;
+            max-width: 1000px;
+            margin: 30px auto;
+            font-size: 1.2em;
+            line-height: 1.8;
+            backdrop-filter: blur(10px);
+        }
+        
+        .diagnostic-section {
+            background: #ede7da;
+            padding: 60px 20px;
+            margin: 60px 0;
+        }
+        
+        .diagnostic-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            max-width: 1200px;
+            margin: 40px auto 0;
+        }
+        
+        .diagnostic-item {
+            background: #faf8f3;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            border-left: 4px solid #b45309;
+        }
+        
+        .diagnostic-item .icon {
+            font-size: 2.5em;
+            margin-bottom: 15px;
+            display: block;
+        }
+        
+        .diagnostic-item h4 {
+            color: #2d3748;
+            font-size: 1.3em;
+            margin-bottom: 10px;
+        }
+        
+        .diagnostic-item p {
+            font-size: 1em;
+            line-height: 1.6;
+            color: #4a5568;
+        }
+        
+        .bridge-section {
+            background: linear-gradient(135deg, #4a5568 0%, #2d3748 100%);
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+            margin: 60px 0;
+        }
+        
+        .bridge-section h2 {
+            color: white;
+            font-size: 2.5em;
+            margin-bottom: 25px;
+        }
+        
+        .bridge-section h2::after {
+            background: white;
+        }
+        
+        .bridge-content {
+            max-width: 900px;
+            margin: 30px auto;
+            font-size: 1.3em;
+            line-height: 1.8;
+        }
+        
+        .differentiators {
+            background: #ede7da;
+            padding: 60px 20px;
+            margin: 60px 0;
+        }
+        
+        .diff-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            max-width: 1200px;
+            margin: 40px auto 0;
+        }
+        
+        .diff-item {
+            background: #faf8f3;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            text-align: center;
+        }
+        
+        .diff-item .icon {
+            font-size: 3em;
+            margin-bottom: 15px;
+        }
+        
+        .diff-item h4 {
+            color: #2d3748;
+            font-size: 1.3em;
+            margin-bottom: 10px;
+        }
+        
+        .target-profiles {
+            background: #faf8f3;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.1);
+        }
+        
+        .target-profiles ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .target-profiles li {
+            padding: 20px;
+            margin: 15px 0;
+            background: #f5f1e8;
+            border-left: 5px solid #b45309;
+            border-radius: 8px;
+            font-size: 1.1em;
+            transition: all 0.3s ease;
+        }
+        
+        .target-profiles li:hover {
+            background: #ede7da;
+            transform: translateX(10px);
+        }
+        
+        .testimonial {
+            background: #2d3748;
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+            font-style: italic;
+            font-size: 1.3em;
+            margin: 60px 0;
+        }
+        
+        .cta-section {
+            background: linear-gradient(135deg, #b45309 0%, #92400e 100%);
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+        }
+        
+        .cta-section h2 {
+            color: white;
+            font-size: 2.8em;
+            margin-bottom: 25px;
+        }
+        
+        .cta-section h2::after {
+            background: white;
+        }
+        
+        .cta-section p {
+            font-size: 1.3em;
+            margin-bottom: 35px;
+        }
+        
+        .cta-secondary {
+            display: inline-block;
+            background: white;
+            color: #2d3748;
+            padding: 18px 45px;
+            font-size: 1.3em;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+        }
+        
+        .cta-secondary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.3);
+            background: #f7fafc;
+        }
+        
+        .contact-info {
+            background: #1a202c;
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+        
+        .urgency-banner {
+            background: #f5f1e8;
+            border-left: 5px solid #b45309;
+            padding: 30px;
+            margin: 30px 0;
+            border-radius: 8px;
+            font-size: 1.15em;
+        }
+        
+        .urgency-banner strong {
+            color: #2d3748;
+        }
+        
+        .niche-highlight {
+            background: #faf8f3;
+            padding: 50px;
+            border-radius: 15px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+            margin: 40px 0;
+            border: 3px solid #b45309;
+        }
+        
+        .niche-highlight h3 {
+            color: #2d3748;
+            font-size: 2em;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+        
+        .niche-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 25px;
+        }
+        
+        .niche-list li {
+            background: #f5f1e8;
+            padding: 15px 20px;
+            border-radius: 8px;
+            border-left: 3px solid #b45309;
+            list-style: none;
+        }
+        
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2em;
+            }
+            
+            .hero .subtitle {
+                font-size: 1.2em;
+            }
+            
+            .hero .experience {
+                font-size: 1.5em;
+            }
+            
+            .section h2 {
+                font-size: 1.8em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="hero">
+        <h1>Transformez Votre Conflit en Opportunité</h1>
+        <p class="subtitle">Accompagnement Stratégique RH & Social pour Professionnels Expérimentés<br>en Situation de Tension ou de Transition</p>
+        <div class="experience">⚖️ 20 ANS D'EXPERTISE RH TRANSVERSALE ⚖️</div>
+        <p style="font-size: 1.2em; margin-top: 20px;">Audit RH • Relations Sociales • Gestion de Conflits • Process RH</p>
+        <p style="font-size: 1.15em; margin-top: 10px;">Coaching Stratégique • Paie • Communication • Expert SIRH</p>
+        <a href="#contact" class="cta-primary">Obtenez Votre Diagnostic RH Stratégique</a>
+    </div>
+
+    <div class="container">
+        <div class="urgency-banner">
+            <strong>⚠️ Avant d'appeler un avocat</strong> → Obtenez un premier avis RH stratégique qui décrypte les enjeux réels, les marges de manœuvre et la meilleure posture à adopter. Un diagnostic RH vous fait gagner du temps, de l'argent et de la clarté.
+        </div>
+
+        <div class="section">
+            <h2>Vous Êtes un Professionnel Face à...</h2>
+            <div class="target-profiles">
+                <ul>
+                    <li>⚡ <strong>Un conflit ouvert ou latent</strong> avec votre hiérarchie, vos collègues ou vos partenaires professionnels</li>
+                    <li>🔄 <strong>Une période de transition professionnelle délicate</strong> nécessitant un repositionnement stratégique</li>
+                    <li>📋 <strong>Une négociation complexe</strong> (rupture conventionnelle, départ négocié, mutation)</li>
+                    <li>🎯 <strong>Une tension organisationnelle</strong> qui impacte votre position et votre efficacité</li>
+                    <li>💼 <strong>Une restructuration ou conduite du changement</strong> mal gérée créant des frictions</li>
+                    <li>🤝 <strong>Un besoin de clarifier votre situation juridique ET stratégique</strong> avant toute décision</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="unique-value">
+        <div class="container">
+            <h2>🎯 Ma Différence : Le Pont Entre Deux Mondes</h2>
+            <div class="value-box">
+                <p><strong style="font-size: 1.3em;">J'accompagne les salariés, les managers ET les dirigeants.</strong></p>
+                <p style="margin-top: 25px;">Cette double casquette me donne une lecture très fine des tensions internes. Je comprends la psychologie du conflit, je décode les stratégies RH et sociales, j'accompagne les professionnels dans leur repositionnement, je maîtrise les enjeux légaux ET je structure des sorties ou transitions professionnelles.</p>
+                <p style="margin-top: 25px; font-size: 1.15em;"><strong>Je suis le pont entre les deux mondes. Cette position unique me permet de vous positionner avec une intelligence stratégique rare.</strong></p>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="niche-highlight">
+            <h3>🏆 Une Combinaison de Compétences Unique sur le Marché</h3>
+            <p style="text-align: center; font-size: 1.1em; margin-bottom: 20px;">Il existe très peu d'experts capables de maîtriser simultanément :</p>
+            <ul class="niche-list">
+                <li>✓ Psychologie du conflit</li>
+                <li>✓ Stratégie RH & sociale</li>
+                <li>✓ Coaching stratégique</li>
+                <li>✓ Enjeux légaux RH</li>
+                <li>✓ Négociation complexe</li>
+                <li>✓ Expert SIRH</li>
+                <li>✓ Relations sociales</li>
+                <li>✓ Gestion de la paie</li>
+                <li>✓ Conduite du changement</li>
+                <li>✓ Process RH complets</li>
+                <li>✓ Communication de crise</li>
+                <li>✓ Audit organisationnel</li>
+            </ul>
+            <p style="text-align: center; font-size: 1.2em; margin-top: 30px; color: #b45309;"><strong>Cette somme transversale de compétences me permet de vous accompagner à tous les niveaux de votre situation.</strong></p>
+        </div>
+
+        <div class="section">
+            <h2>Mon Accompagnement Stratégique Triple Dimension</h2>
+            <div class="expertise-grid">
+                <div class="expertise-card">
+                    <h3>🧠 Préparation Psychologique</h3>
+                    <p>Coaching approfondi pour gérer vos émotions, renforcer votre posture, développer votre assertivité et aborder chaque interaction avec confiance et clarté mentale.</p>
+                </div>
+                <div class="expertise-card">
+                    <h3>🎯 Préparation Physique & Posturale</h3>
+                    <p>Travail sur votre présence, votre communication non-verbale, votre impact dans les interactions professionnelles. Simulations réalistes pour vous entraîner aux situations tendues.</p>
+                </div>
+                <div class="expertise-card">
+                    <h3>🤝 Préparation Sociale & Relationnelle</h3>
+                    <p>Stratégie de positionnement vis-à-vis de vos interlocuteurs, gestion de votre réseau interne, communication adaptée selon les parties prenantes, préservation de votre réputation professionnelle.</p>
+                </div>
+                <div class="expertise-card">
+                    <h3>📊 Diagnostic RH Complet</h3>
+                    <p>Analyse approfondie de votre contrat, positionnement dans l'organisation, faits clés documentés, évaluation de vos options réelles (pas uniquement juridiques mais stratégiques).</p>
+                </div>
+                <div class="expertise-card">
+                    <h3>⚖️ Lecture Stratégique RH & Sociale</h3>
+                    <p>Décryptage des intentions réelles de votre employeur, anticipation des scenarios possibles, identification des marges de négociation, positionnement optimal pour chaque étape.</p>
+                </div>
+                <div class="expertise-card">
+                    <h3>🛡️ Construction de Votre Sortie ou Transition</h3>
+                    <p>Structuration complète de votre stratégie : que négocier, comment, quand, avec qui. Préparation de votre rebond professionnel pour transformer la crise en opportunité.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="diagnostic-section">
+        <div class="container">
+            <h2 style="color: #2d3748;">📋 Mon Diagnostic : Une Prestation RH, Pas Juridique</h2>
+            <p style="text-align: center; font-size: 1.2em; margin-bottom: 40px; color: #4a5568;">Mon diagnostic RH se situe en amont de toute démarche juridique : analyse stratégique complète, décryptage des enjeux réels et préparation optimale de votre dossier. Vous gagnez en clarté, en temps et en efficacité avant même de consulter un avocat si nécessaire.</p>
+            <div class="diagnostic-grid">
+                <div class="diagnostic-item">
+                    <span class="icon">🎯</span>
+                    <h4>Positionnement Organisationnel</h4>
+                    <p>Où vous vous situez réellement dans l'organisation, quels sont vos leviers, vos vulnérabilités, vos atouts stratégiques.</p>
+                </div>
+                <div class="diagnostic-item">
+                    <span class="icon">📄</span>
+                    <h4>Analyse Contractuelle RH</h4>
+                    <p>Lecture RH de votre contrat : ce qui est négociable, les clauses qui comptent vraiment, les marges de manœuvre concrètes.</p>
+                </div>
+                <div class="diagnostic-item">
+                    <span class="icon">🔍</span>
+                    <h4>Identification des Faits Clés</h4>
+                    <p>Quels éléments documenter, quelles preuves conserver, quels faits sont déterminants pour votre dossier et votre crédibilité.</p>
+                </div>
+                <div class="diagnostic-item">
+                    <span class="icon">🗺️</span>
+                    <h4>Cartographie des Options</h4>
+                    <p>Tous les scénarios possibles avec leurs avantages, risques et probabilités. Pas seulement le juridique, mais le stratégique et le relationnel.</p>
+                </div>
+                <div class="diagnostic-item">
+                    <span class="icon">💡</span>
+                    <h4>Décryptage Stratégie Employeur</h4>
+                    <p>Qu'est-ce que votre employeur cherche vraiment ? Quelles sont ses contraintes ? Où peut-il céder ? Vision insider que seule une RH peut avoir.</p>
+                </div>
+                <div class="diagnostic-item">
+                    <span class="icon">🎬</span>
+                    <h4>Plan d'Action Concret</h4>
+                    <p>Étapes précises, timings, interlocuteurs, arguments, posture à adopter. Un plan opérationnel immédiatement actionnable.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="bridge-section">
+        <div class="container">
+            <h2>💡 Pourquoi Mon Approche Change Tout</h2>
+            <div class="bridge-content">
+                <p><strong>"J'accompagne les professionnels qui vivent un conflit professionnel ou une période de transition à négocier, se repositionner et transformer leur situation grâce à un accompagnement stratégique RH & social."</strong></p>
+                <p style="margin-top: 30px;">La différence avec un coach classique ? Je connais le monde des RH de l'intérieur. J'ai géré tous les services, vécu toutes les situations, négocié tous les types de sorties.</p>
+                <p style="margin-top: 20px;">La différence avec un avocat ? Je prépare le professionnel dans sa globalité : physiquement, socialement et psychologiquement. Je ne vous donne pas seulement un cadre légal, je vous aide à voir plus clair dans votre situation de crise ou de tension. Et au-delà de la résolution immédiate, je vous accompagne dans la réflexion sur l'après : votre reconstruction professionnelle, votre repositionnement personnel, votre projet de vie aligné avec vos aspirations profondes.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="differentiators">
+        <div class="container">
+            <h2 style="color: #2d3748;">Mes Atouts Décisifs en Situation de Tension</h2>
+            <div class="diff-list">
+                <div class="diff-item">
+                    <div class="icon">🎓</div>
+                    <h4>Légitimité RH Totale</h4>
+                    <p>Expert SIRH, relations sociales, paie, process, audit. Je maîtrise TOUS les aspects RH qui impactent votre situation.</p>
+                </div>
+                <div class="diff-item">
+                    <div class="icon">🔗</div>
+                    <h4>Réseau Professionnel Étendu</h4>
+                    <p>Connexions avec DRH, dirigeants, avocats spécialisés, experts-comptables. Je vous oriente vers les bons interlocuteurs au bon moment.</p>
+                </div>
+                <div class="diff-item">
+                    <div class="icon">👁️</div>
+                    <h4>Vision 360° Unique</h4>
+                    <p>J'accompagne salariés ET dirigeants : je vois le conflit sous tous les angles, je comprends TOUTES les parties prenantes.</p>
+                </div>
+                <div class="diff-item">
+                    <div class="icon">🛡️</div>
+                    <h4>Coaching Intégral</h4>
+                    <p>Pas seulement du conseil : préparation mentale, physique, sociale. Vous êtes prêt(e) à 100% pour chaque interaction.</p>
+                </div>
+                <div class="diff-item">
+                    <div class="icon">⚡</div>
+                    <h4>Approche Pragmatique</h4>
+                    <p>Je vous dis la vérité sur votre situation. Pas de langue de bois, pas de faux espoirs. Une analyse lucide et des options réalistes.</p>
+                </div>
+                <div class="diff-item">
+                    <div class="icon">🎯</div>
+                    <h4>Stratégie Sur-Mesure</h4>
+                    <p>Chaque situation est unique. Je construis VOTRE stratégie selon VOS objectifs, VOS contraintes, VOTRE personnalité.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="section">
+            <h2>Ma Méthode en 4 Temps</h2>
+            <div class="expertise-grid">
+                <div class="expertise-card">
+                    <h3>1️⃣ Diagnostic Stratégique RH</h3>
+                    <p>Analyse complète : contrat, positionnement, faits, contexte organisationnel. Cartographie de toutes vos options avec leurs implications réelles.</p>
+                </div>
+                <div class="expertise-card">
+                    <h3>2️⃣ Construction de la Stratégie</h3>
+                    <p>Définition de votre ligne directrice, objectifs de négociation, arguments clés, positionnement optimal, timing des actions.</p>
+                </div>
+                <div class="expertise-card">
+                    <h3>3️⃣ Préparation Intégrale</h3>
+                    <p>Coaching mental, travail postural, simulations d'entretiens, préparation des discours, gestion des émotions, stratégie relationnelle.</p>
+                </div>
+                <div class="expertise-card">
+                    <h3>4️⃣ Accompagnement Continu</h3>
+                    <p>Soutien à chaque étape, ajustements en temps réel, débriefing après chaque interaction, jusqu'à la résolution ou votre nouveau départ.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="testimonial">
+        <div class="container">
+            <p>"Après 20 ans à gérer tous les pôles RH, de la paie aux relations sociales, du recrutement à la conduite du changement, j'ai développé une expertise rare : comprendre simultanément la psychologie, la stratégie, le légal et l'humain. Aujourd'hui, je mets cette vision 360° au service des professionnels expérimentés pour les aider à transformer leurs situations de crise en opportunités de repositionnement."</p>
+            <p style="margin-top: 30px; font-style: normal; font-weight: 600;">— Votre Experte Stratégique RH & Social</p>
+        </div>
+    </div>
+
+    <div class="cta-section" id="contact">
+        <div class="container">
+            <h2>Obtenez Votre Diagnostic RH Stratégique</h2>
+            <p>Premier rendez-vous pour analyser votre situation et identifier vos options</p>
+            <p style="font-size: 1.1em; margin-bottom: 35px;">Échange confidentiel • Vision RH terrain • Clarté immédiate</p>
+            <a href="mailto:ekd.insightconsulting@gmail.com" class="cta-secondary">📧 Demandez Votre Diagnostic</a>
+            <p style="margin-top: 40px; font-size: 1.1em;">☎️ Ou appelez-moi directement : <strong><a href="tel:+33757821783" style="color: white; text-decoration: none;">07 57 82 17 83</a></strong></p>
+            <p style="margin-top: 20px; font-size: 1em;">⚡ Intervention rapide pour les situations urgentes</p>
+        </div>
+    </div>
+
+    <div class="contact-info">
+        <div class="container">
+            <p style="font-size: 1.1em; margin-bottom: 15px;">📍 Basée en Rhône-Alpes | Accompagnement en présentiel et à distance</p>
+            <p>Accompagnement de professionnels expérimentés dans toute la France</p>
+            <p style="margin-top: 20px; font-size: 0.9em; font-style: italic;">💼 Expertise RH, pas juridique • Orientation vers avocats spécialisés si nécessaire</p>
+        </div>
+    </div>
+</body>
+</html>
